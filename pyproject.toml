@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chess-pgn-ocr"
-version = "1.0.0"
+version = "1.0.1"
 description = "Автоматически читает список ходов с экрана (chess.com, lichess, rochess и др.) и пишет PGN"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,7 +14,7 @@ dependencies = [
     "opencv-python>=4.8.0",
     "pillow>=10.0.0",
     "python-chess>=1.10.0",
-    "rapidocr-onnxruntime>=1.3",
+    "rapidocr-onnxruntime>=1.2.3",
 ]
 
 [project.optional-dependencies]

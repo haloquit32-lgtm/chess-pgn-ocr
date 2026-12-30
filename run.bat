@@ -13,10 +13,20 @@ if not defined PY (
 )
 if not defined PY goto no_python
 
-rem ---- зависимости ставятся один раз ----------------------------------------
+rem ---- зависимости: проверяем, если нет — ставит install.bat ----------------
 if exist ".deps_ok" goto menu
 %PY% -c "import mss, cv2, numpy, PIL, chess, rapidocr_onnxruntime" >nul 2>&1
-if errorlevel 1 goto install_deps
+if not errorlevel 1 goto write_mark
+
+echo.
+echo [i] Первый запуск: устанавливаю зависимости, это займёт пару минут...
+echo.
+call "%~dp0install.bat" --no-pause
+if not exist ".deps_ok" exit /b 1
+echo.
+goto menu
+
+:write_mark
 echo ok>".deps_ok"
 goto menu
 
@@ -25,26 +35,6 @@ echo.
 echo [ОШИБКА] Python не найден.
 echo Установите Python 3.10 или новее: https://www.python.org/downloads/
 echo При установке отметьте галочку "Add python.exe to PATH".
-echo.
-pause
-exit /b 1
-
-:install_deps
-echo.
-echo [i] Первый запуск: устанавливаю зависимости, это займёт пару минут...
-echo.
-%PY% -m pip install --upgrade pip
-%PY% -m pip install -r requirements.txt
-if errorlevel 1 goto pip_fail
-echo ok>".deps_ok"
-echo.
-echo [i] Готово.
-goto menu
-
-:pip_fail
-echo.
-echo [ОШИБКА] Не удалось установить зависимости.
-echo Проверьте интернет и запустите install.bat ещё раз.
 echo.
 pause
 exit /b 1

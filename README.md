@@ -62,6 +62,8 @@ Python 3.10+. Windows / Linux / macOS. Нужен доступ к экрану (
 PGN-файлы складываются в папку `games` рядом со скриптом.
 
 * Нужен Python 3.10+ с [python.org](https://www.python.org/downloads/) (галочка «Add python.exe to PATH»).
+  Проверено на 3.10–3.13: на 3.13 pip сам поставит `rapidocr-onnxruntime` 1.2.3 (версии 1.3.x требуют
+  Python < 3.13) — API одинаковый, работает так же.
 * **`install.bat`** — только установка зависимостей, без запуска.
 * Остановить запись: `Ctrl+C` в окне консоли.
 
