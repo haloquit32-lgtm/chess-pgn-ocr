@@ -288,7 +288,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_run = sub.add_parser("run", parents=[common], help="смотреть на экран и писать PGN")
     _add_capture_args(p_run)
-    p_run.add_argument("--out", default="games", help="каталог или файл .pgn")
+    p_run.add_argument("--out", "-o", default="games", help="каталог или файл .pgn")
     p_run.add_argument("--interval", type=float, default=1.0, help="период опроса, сек")
     p_run.add_argument("--duration", type=float, default=0.0, help="сколько секунд работать (0 — бесконечно)")
     p_run.add_argument("--no-detect", action="store_true", help="не искать панель, считать панелью весь кадр/регион")
@@ -312,7 +312,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_img.add_argument("image")
     p_img.add_argument("--region", default=None, help="left,top,width,height внутри картинки")
     p_img.add_argument("--whole-image", action="store_true", help="считать всю картинку панелью ходов")
-    p_img.add_argument("--out", default=None, help="куда сохранить .pgn")
+    p_img.add_argument("--out", "-o", default=None, help="куда сохранить .pgn")
     p_img.add_argument("--png", default=None, help="куда сохранить .png с текстом PGN")
     p_img.add_argument("--json", action="store_true")
     p_img.set_defaults(func=cmd_parse_image)
